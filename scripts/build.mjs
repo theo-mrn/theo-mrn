@@ -409,44 +409,22 @@ function project(t, p, w = 408) {
   return svg({ w, h: 160, t, anim: a, body, label: `${p.name}: ${p.blurb}` });
 }
 
-function linkTile(t, l, w = 108, h = 140) {
+function linkTile(t, l, w = 408, h = 88) {
   const a = new Anim(10);
   const px = PIXEL_ICONS[l.icon] || PIXEL_ICONS.globe;
   const cell = 4;
-  const ix = Math.round((w - 9 * cell) / 2);
-  const iy = 34;
+  const iy = Math.round((h - 9 * cell) / 2);
+  const shown = l.url.replace(/^(https?:\/\/|mailto:)/, '').replace(/^www\./, '').replace(/\/$/, '');
   let body = '';
   px.forEach((row, r) =>
     [...row].forEach((ch, c) => {
-      if (ch === '#') body += `<rect class="c ${a.show('pop', 2 + (r + c) * 0.8, 90, { dur: 2 })}" x="${ix + c * cell}" y="${iy + r * cell}" width="${cell - 0.5}" height="${cell - 0.5}" rx=".6" fill="${t.accent}"/>`;
+      if (ch === '#') body += `<rect class="c ${a.show('pop', 2 + (r + c) * 0.8, 90, { dur: 2 })}" x="${24 + c * cell}" y="${iy + r * cell}" width="${cell - 0.5}" height="${cell - 0.5}" rx=".6" fill="${t.accent}"/>`;
     }),
   );
-  body += `<g class="${a.show('slide', 18, 90.5)}"><text x="${w / 2}" y="${h - 30}" font-size="13" font-weight="700" fill="${t.text}" text-anchor="middle">${esc(l.label)}</text>`;
-  body += `<text x="${w - 12}" y="22" font-size="12" fill="${t.muted}" text-anchor="end">↗</text></g>`;
-  return svg({ w, h, t, anim: a, body, label: l.label });
-}
-
-function footer(t, w = W) {
-  const a = new Anim(12);
-  let body = '';
-  const cmd = `git push origin main`;
-  body +=
-    `<text x="24" y="38" font-size="13.5" xml:space="preserve"><tspan fill="${t.accent}" class="${a.show('type', 2, 92, { dur: 0.5, outDur: 1 })}">$ </tspan>` +
-    [...cmd].map((ch, i) => `<tspan fill="${t.text}" class="${a.show('type', 4 + i * 0.9, 92, { dur: 0.5, outDur: 1 })}">${esc(ch)}</tspan>`).join('') +
-    `</text>`;
-  body += `<g class="${a.show('fade', 25, 92, { dur: 1, outDur: 1 })}"><text x="24" y="64" font-size="12.5" fill="${t.muted}">Enumerating objects: ${num(stats.commits)}, done.</text></g>`;
-  const label = 'Writing objects: ';
-  const bx = 24 + label.length * 7.5 + 4;
-  body += `<g class="${a.show('fade', 28, 92, { dur: 1, outDur: 1 })}"><text x="24" y="90" font-size="12.5" fill="${t.muted}">${label}</text>`;
-  const n = Math.min(32, Math.floor((w - bx - 64) / 11));
-  for (let k = 0; k < n; k++) body += `<rect x="${bx + k * 11}" y="${80}" width="9" height="9" rx="1.5" fill="${t.levels[0]}"/>`;
-  body += '</g>';
-  for (let k = 0; k < n; k++)
-    body += `<rect class="c ${a.show('pop', 30 + k * 0.75, 92, { dur: 0.8, outDur: 1 })}" x="${bx + k * 11}" y="${80}" width="9" height="9" rx="1.5" fill="${t.levels[k % 5 === 4 ? 3 : 4]}"/>`;
-  body += `<g class="${a.show('fade', 55, 92, { dur: 1, outDur: 1 })}"><text x="${bx + n * 11 + 8}" y="90" font-size="12.5" fill="${t.text}">100%</text></g>`;
-  body += `<g class="${a.show('slide', 58, 92, { dur: 2, outDur: 1 })}"><text x="24" y="118" font-size="13.5" font-weight="700" fill="${t.accent}">Everything up-to-date</text>`;
-  body += `<text x="${w - 24}" y="118" font-size="11" fill="${t.muted}" text-anchor="end">updated ${stats.generatedAt.slice(0, 10)}</text></g>`;
-  return svg({ w, h: 140, t, anim: a, body, label: 'git push origin main. Everything up-to-date.' });
+  body += `<g class="${a.show('slide', 18, 90.5)}"><text x="80" y="${h / 2 - 3}" font-size="15" font-weight="700" fill="${t.text}">${esc(l.label)}</text>`;
+  body += `<text x="80" y="${h / 2 + 16}" font-size="11.5" fill="${t.muted}">${esc(shown)}</text>`;
+  body += `<text x="${w - 24}" y="${h / 2 + 5}" font-size="16" fill="${t.muted}" text-anchor="end">↗</text></g>`;
+  return svg({ w, h, t, anim: a, body, label: `${l.label}: ${shown}` });
 }
 
 // ---------- write ----------
@@ -460,7 +438,6 @@ const repoUrl = (p) => `https://github.com/${config.login}/${p.repo}`;
 const projectCards = config.projects.map((p) =>
   card(`project-${p.repo.toLowerCase()}`, OUTER / 2, (t, w) => project(t, p, w), `${p.name}: ${p.blurb}`, repoUrl(p)),
 );
-const tileW = 120;
 const rows = [
   [card('header', OUTER, (t) => header(t), `${config.fullName}, ${config.role}. ${config.tagline}`)],
   [card('about', OUTER, (t) => about(t), 'About me')],
@@ -471,10 +448,7 @@ const rows = [
   [card('stack', OUTER, (t) => stack(t), 'My stack: ' + config.stack.map((s) => s.name).join(', '))],
   [card('streak', OUTER, (t) => streak(t), 'Contributions over the last year')],
   ...projectCards.reduce((out, c, i) => (i % 2 ? out[out.length - 1].push(c) : out.push([c]), out), []),
-  [
-    card('footer', OUTER - tileW * config.links.length, (t, w) => footer(t, w), 'git push origin main. Everything up-to-date.'),
-    ...config.links.map((l) => card(`link-${l.icon}`, tileW, (t, w) => linkTile(t, l, w, 140), l.label, l.url)),
-  ],
+  [...config.links.map((l) => card(`link-${l.icon}`, OUTER / config.links.length, (t, w) => linkTile(t, l, w, 88), l.label, l.url))],
 ];
 for (const row of rows)
   for (const c of row) for (const t of Object.values(THEMES)) writeFileSync(new URL(`${c.name}-${t.name}.svg`, assets), c.draw(t));
