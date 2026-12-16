@@ -290,53 +290,6 @@ function languages(t, w = W, h = 294) {
   return svg({ w, h, t, anim: a, title: 'languages', cmd: '1 square = 1% · repos weigh the same', body, label: 'Languages: ' + list.map((l, i) => `${l.name} ${cnt[i]}%`).join(', ') });
 }
 
-function streak(t) {
-  const a = new Anim(16);
-  const days = stats.calendar.days;
-  const dow0 = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
-  const step = 14;
-  const ncols = Math.ceil((days.length + dow0) / 7);
-  const x0 = Math.round((W - (ncols * step - 3)) / 2);
-  const y0 = 92;
-  const { longest, current } = stats.streak;
-  let body = '';
-  const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-
-  body += `<g class="${a.show('fade', 2, 90)}"><text x="${x0}" y="62" font-size="13" fill="${t.text}"><tspan font-weight="700">${num(stats.calendar.total)}</tspan> contributions in the last year</text>`;
-  body += `<text x="${W - x0}" y="62" font-size="12.5" fill="${t.muted}" text-anchor="end">current streak <tspan fill="${t.text}" font-weight="700">${current}</tspan> ${current === 1 ? 'day' : 'days'}</text></g>`;
-
-  let lastMonth = -1;
-  const streakIdx = new Map();
-  if (longest.length > 0) {
-    const s = days.findIndex((d) => d.date === longest.start);
-    for (let k = 0; k < longest.length; k++) streakIdx.set(s + k, k);
-  }
-  days.forEach((d, i) => {
-    const col = Math.floor((i + dow0) / 7);
-    const row = (i + dow0) % 7;
-    const x = x0 + col * step;
-    const y = y0 + row * step;
-    const m = +d.date.slice(5, 7);
-    if (row === 0 && m !== lastMonth && col < ncols - 2) {
-      lastMonth = m;
-      body += `<text class="${a.show('fade', 2, 90)}" x="${x}" y="${y0 - 8}" font-size="10" fill="${t.muted}">${new Date(d.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}</text>`;
-    }
-    const outP = 88 + col * 0.1;
-    body += `<rect class="c ${a.show('pop', 2 + col * 0.35, outP, { dur: 2 })}" x="${x}" y="${y}" width="11" height="11" rx="2" fill="${t.levels[d.level]}"/>`;
-    if (streakIdx.has(i)) {
-      const k = streakIdx.get(i);
-      body += `<rect class="c ${a.show('pop', 26 + (k / longest.length) * 48, outP, { dur: 1 })}" x="${x - 1}" y="${y - 1}" width="13" height="13" rx="2.5" fill="${t.accent}" stroke="${t.card}" stroke-width="1"/>`;
-    }
-  });
-
-  if (longest.length > 0)
-    body +=
-      `<g class="${a.show('slide', 76, 90)}"><rect x="${x0}" y="${y0 + 7 * step + 14}" width="11" height="11" rx="2" fill="${t.accent}"/>` +
-      `<text x="${x0 + 20}" y="${y0 + 7 * step + 24}" font-size="13" fill="${t.text}">longest streak <tspan font-weight="700" fill="${t.accent}">${longest.length} days</tspan>` +
-      `<tspan fill="${t.muted}">  ·  ${fmtDate(longest.start)} → ${fmtDate(longest.end)}</tspan></text></g>`;
-  return svg({ h: y0 + 7 * step + 50, t, anim: a, title: 'streak', cmd: 'git log --since="1 year ago"', body, label: `${stats.calendar.total} contributions in the last year, longest streak ${longest.length} days` });
-}
-
 function project(t, p, w = 408) {
   const a = new Anim(12);
   const info = stats.repoInfo[p.repo.toLowerCase()] || {};
@@ -399,7 +352,6 @@ const rows = [
     card('languages', OUTER - 380, (t, w) => languages(t, w, 294), 'Languages I write'),
   ],
   [card('stack', OUTER, (t) => stack(t), 'My stack: ' + config.stack.map((s) => s.name).join(', '))],
-  [card('streak', OUTER, (t) => streak(t), 'Contributions over the last year')],
   ...projectCards.reduce((out, c, i) => (i % 2 ? out[out.length - 1].push(c) : out.push([c]), out), []),
   [...config.links.map((l) => card(`link-${l.icon}`, OUTER / config.links.length, (t, w) => linkTile(t, l, w, 88), l.label, l.url))],
 ];
