@@ -1,0 +1,16 @@
+{
+  "name": "theo-mrn-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stats": "node scripts/fetch-stats.mjs",
+    "avatar": "node scripts/avatar.mjs",
+    "build": "node scripts/build.mjs",
+    "all": "npm run stats && npm run avatar && npm run build"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "sharp": "^0.34.0",
+    "simple-icons": "^15.0.0"
+  }
+}

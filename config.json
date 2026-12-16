@@ -1,0 +1,130 @@
+{
+  "login": "theo-mrn",
+  "fullName": "Théo Morin",
+  "gridName": "THEO",
+  "role": "DevSecOps engineer",
+  "tagline": "I build the chain that takes a commit to production.",
+  "location": "Région PACA, France",
+  "website": "theomorin.com",
+  "about": [
+    {
+      "msg": "building Vigie, a security-first Kubernetes client in Go",
+      "when": "this week",
+      "head": true
+    },
+    {
+      "msg": "shipped sluice, a guard proxy for PostgreSQL written in C",
+      "when": "Nov 2026"
+    },
+    {
+      "msg": "joined AVISTO: Talos, RKE2, Argo CD, secure CI with SBOMs",
+      "when": "Sep 2026"
+    },
+    {
+      "msg": "Airbus x Capgemini: Jenkins and GitLab CI builds 20% faster",
+      "when": "Apr 2026"
+    },
+    {
+      "msg": "Marine Nationale: shipped web apps for the navy firefighters",
+      "when": "Apr 2025"
+    },
+    {
+      "msg": "init: engineering degree at ESILV",
+      "when": "2023"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Go",
+      "icon": "siGo"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "siKubernetes"
+    },
+    {
+      "name": "Helm",
+      "icon": "siHelm"
+    },
+    {
+      "name": "Argo CD",
+      "icon": "siArgo"
+    },
+    {
+      "name": "Terraform",
+      "icon": "siTerraform"
+    },
+    {
+      "name": "Docker",
+      "icon": "siDocker"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "siPostgresql"
+    },
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "Python",
+      "icon": "siPython"
+    },
+    {
+      "name": "C",
+      "icon": "siC"
+    },
+    {
+      "name": "Trivy",
+      "icon": "siTrivy"
+    }
+  ],
+  "projects": [
+    {
+      "repo": "vigie",
+      "name": "Vigie",
+      "blurb": "Security-first Kubernetes terminal client: RBAC analysis, image CVEs, prod guardrails."
+    },
+    {
+      "repo": "kybers",
+      "name": "Kybers",
+      "blurb": "Self-hosted PaaS: the Vercel experience, on your own Kubernetes cluster."
+    },
+    {
+      "repo": "sluice",
+      "name": "sluice",
+      "blurb": "A guard proxy for PostgreSQL in C: parses every query, applies rules, logs verdicts."
+    },
+    {
+      "repo": "PNotch",
+      "name": "PNotch",
+      "blurb": "Your MacBook's notch, put to work: music, clipboard, stats, Claude Code sessions."
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/theo-mrn"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/theo-morin-52a98b291/"
+    },
+    {
+      "label": "Website",
+      "icon": "globe",
+      "url": "https://theomorin.com"
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:contact@theomorin.com"
+    }
+  ]
+}
