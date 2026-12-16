@@ -1,5 +1,5 @@
 // Draws every card as an animated SVG (dark + light) into assets/, then writes README.md.
-// Inputs: config.json, data/stats.json (npm run stats), data/avatar.json (npm run avatar).
+// Inputs: config.json and data/stats.json (npm run stats).
 // Output is deterministic: the files only change when your data changes.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import * as icons from 'simple-icons';
@@ -8,7 +8,6 @@ const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root)));
 const config = read('config.json');
 const stats = read('data/stats.json');
-const avatar = read('data/avatar.json');
 
 const W = 840;
 const FONT = `ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace`;
@@ -16,25 +15,25 @@ const FONT = `ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation M
 const THEMES = {
   dark: {
     name: 'dark',
-    card: '#120c0d',
-    border: '#3a1c20',
-    tile: '#1b1113',
-    text: '#f0e6e6',
-    muted: '#a08c8e',
-    accent: '#ff5a62',
-    levels: ['#26161a', '#5a1a22', '#91212c', '#cf2f3a', '#ff5a62'],
-    langs: ['#ff5a62', '#ff9a6b', '#ffd08a', '#b32a35', '#e07aa0', '#6e5c5f'],
+    card: '#0d1117',
+    border: '#1f3326',
+    tile: '#111a14',
+    text: '#e6edf3',
+    muted: '#8b949e',
+    accent: '#39d353',
+    levels: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
+    langs: ['#39d353', '#8fe3a9', '#d6f5a0', '#1d8a3a', '#3fb6a8', '#5b6b61'],
   },
   light: {
     name: 'light',
-    card: '#fdf5f2',
-    border: '#efd5ce',
-    tile: '#fbe9e4',
+    card: '#f6faf7',
+    border: '#d2e7d8',
+    tile: '#edf6ef',
     text: '#1f2328',
-    muted: '#76696b',
-    accent: '#d1323b',
-    levels: ['#f2e1dc', '#f6b8b2', '#ec7d77', '#d9414a', '#a8141e'],
-    langs: ['#d1323b', '#e8743b', '#c99400', '#7f1a22', '#c4507a', '#a8999b'],
+    muted: '#59636e',
+    accent: '#1a7f37',
+    levels: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
+    langs: ['#1a7f37', '#40c463', '#9cb800', '#0e4429', '#2f8f83', '#8c959f'],
   },
 };
 
@@ -151,24 +150,15 @@ const PIXEL_ICONS = {
 // ---------- cards ----------
 function header(t) {
   const a = new Anim(14);
-  const N = avatar.size;
   let body = '';
-  // Photo: brighter pixel = brighter square on dark, lighter square on light.
-  const lv = (l) => (t.name === 'light' && l > 0 ? 5 - l : l);
-  for (let y = 0; y < N; y++)
-    for (let x = 0; x < N; x++) {
-      const f = (x + y) / (2 * (N - 1));
-      const cls = a.show('pop', 2 + f * 24, 84 + f * 8, { dur: 2.5, outDur: 2.5 });
-      body += `<rect class="c ${cls}" x="${24 + x * 6}" y="${24 + y * 6}" width="5" height="5" rx="1" fill="${t.levels[lv(+avatar.grid[y][x])]}"/>`;
-    }
 
   // Name: starts as a random contribution graph, then the right squares light up.
   const letters = config.gridName.toUpperCase().split('');
   const pad = 2;
   const cols = letters.length * 6 - 1 + pad * 2;
-  const area = W - 24 - 290;
-  const cell = Math.min(19, Math.floor(area / cols));
-  const nx = 290 + Math.round((area - cols * cell) / 2);
+  const area = W - 48;
+  const cell = Math.min(24, Math.floor(area / cols));
+  const nx = 24 + Math.round((area - cols * cell) / 2);
   const ny = 28;
   const on = (c, r) => {
     const lc = c - pad;
@@ -200,7 +190,7 @@ function header(t) {
     `<g class="${a.show('slide', 58, 91)}"><rect x="${nx}" y="${ty + 45}" width="9" height="9" rx="2" fill="${t.accent}"/>` +
     `<text x="${nx + 17}" y="${ty + 54}" font-size="12.5" fill="${t.muted}">${esc(config.location)}  ·  ${esc(config.website)}  ·  @${esc(config.login)}</text></g>`;
 
-  return svg({ h: 288, t, anim: a, body, label: `${config.fullName}, ${config.role}` });
+  return svg({ h: ty + 80, t, anim: a, body, label: `${config.fullName}, ${config.role}` });
 }
 
 function about(t) {
