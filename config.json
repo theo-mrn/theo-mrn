@@ -107,11 +107,6 @@
   ],
   "links": [
     {
-      "label": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/theo-mrn"
-    },
-    {
       "label": "LinkedIn",
       "icon": "linkedin",
       "url": "https://www.linkedin.com/in/theo-morin-52a98b291/"
@@ -120,11 +115,6 @@
       "label": "Website",
       "icon": "globe",
       "url": "https://theomorin.com"
-    },
-    {
-      "label": "Email",
-      "icon": "mail",
-      "url": "mailto:contact@theomorin.com"
     }
   ]
 }
