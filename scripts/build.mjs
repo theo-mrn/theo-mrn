@@ -9,7 +9,11 @@ const read = (p) => JSON.parse(readFileSync(new URL(p, root)));
 const config = read('config.json');
 const stats = read('data/stats.json');
 
-const W = 840;
+// Bento grid: every row adds up to 840 outer pixels. Each card keeps a transparent margin M,
+// so cards placed side by side get even gutters without any spacing in the README.
+const OUTER = 840;
+const M = 6;
+const W = OUTER - 2 * M; // inner width of a full-row card
 const FONT = `ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace`;
 
 const THEMES = {
@@ -109,7 +113,7 @@ function svg({ w = W, h, t, anim, title, cmd, body, label }) {
       `<text x="44" y="31" font-size="13" font-weight="700" fill="${t.text}">${esc(title)}</text>` +
       `<text x="${44 + title.length * 7.8 + 12}" y="31" font-size="12" fill="${t.muted}">${esc(cmd)}</text>`
     : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w + 2 * M}" height="${h + 2 * M}" viewBox="0 0 ${w + 2 * M} ${h + 2 * M}" role="img" aria-label="${esc(label)}">
 <style>
 text{font-family:${FONT}}
 .c{transform-box:fill-box;transform-origin:center}
@@ -118,9 +122,11 @@ text{font-family:${FONT}}
 ${anim.css()}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<g transform="translate(${M} ${M})">
 <rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="12" fill="${t.card}" stroke="${t.border}"/>
 ${head}
 ${body}
+</g>
 </svg>
 `;
 }
@@ -256,22 +262,22 @@ function stack(t) {
   return svg({ h: y0 + rowsN * (bh + gap) - gap + 24, t, anim: a, title: 'stack', cmd: 'ls ~/stack | wc -l  ' + items.length, body, label: 'My stack: ' + items.map((s) => s.name).join(', ') });
 }
 
-function statsCard(t) {
+function statsCard(t, w = W, h = 296) {
   const a = new Anim(14);
   const towers = [
     ['commits', stats.commits],
-    ['pull requests', stats.pullRequests],
+    ['PRs', stats.pullRequests],
     ['issues', stats.issues],
     ['stars', stats.stars],
-    ['public repos', stats.repos],
+    ['repos', stats.repos],
   ];
   const cell = 14;
   const wide = 4;
-  const base = 250;
-  const slot = (W - 48) / towers.length;
+  const base = h - 46;
+  const slot = (w - 48) / towers.length;
   let body = '';
   towers.forEach(([label, value], k) => {
-    const n = Math.min(13, Math.max(1, Math.ceil(Math.log2(value + 1))));
+    const n = Math.min(12, Math.max(1, Math.ceil(Math.log2(value + 1))));
     const x0 = 24 + slot * k + (slot - (wide * cell - 2)) / 2;
     for (let r = 0; r < n; r++)
       for (let c = 0; c < wide; c++) {
@@ -282,11 +288,11 @@ function statsCard(t) {
     body += `<g class="${a.show('fade', 4 + (n - 1) * 3 + k * 0.8 + 3, 86 + k * 0.6)}"><text x="${cx}" y="${base - n * cell - 12}" font-size="18" font-weight="700" fill="${t.text}" text-anchor="middle">${num(value)}</text></g>`;
     body += `<g class="${a.show('fade', 3, 90)}"><text x="${cx}" y="${base + 24}" font-size="12" fill="${t.muted}" text-anchor="middle">${label}</text></g>`;
   });
-  body += `<rect x="24" y="${base + 2}" width="${W - 48}" height="1" fill="${t.border}"/>`;
-  return svg({ h: base + 46, t, anim: a, title: 'stats', cmd: 'git shortlog -s --all', body, label: `${stats.commits} commits, ${stats.pullRequests} pull requests, ${stats.issues} issues, ${stats.stars} stars, ${stats.repos} public repos` });
+  body += `<rect x="24" y="${base + 2}" width="${w - 48}" height="1" fill="${t.border}"/>`;
+  return svg({ w, h, t, anim: a, title: 'stats', cmd: 'git shortlog -s --all', body, label: `${stats.commits} commits, ${stats.pullRequests} pull requests, ${stats.issues} issues, ${stats.stars} stars, ${stats.repos} public repos` });
 }
 
-function languages(t) {
+function languages(t, w = W, h = 294) {
   const a = new Anim(14);
   const top = stats.languages.slice(0, 5);
   const rest = stats.languages.slice(5).reduce((s, l) => s + l.share, 0);
@@ -312,21 +318,23 @@ function languages(t) {
       body += `<rect class="c ${a.show('pop', 4 + idx * 0.42, 86 + idx * 0.04, { dur: 1.5 })}" x="${gx + c * g}" y="${gy + r * g}" width="${g - 4}" height="${g - 4}" rx="3" fill="${t.langs[li % t.langs.length]}"/>`;
     }
   });
-  const lx = 300;
+  const lx = gx + 10 * g + 36;
+  const barX = lx + 150;
+  const barRoom = w - 24 - 60 - barX;
   list.forEach((lang, li) => {
     const y = 72 + li * 34;
     const pct = (lang.share * 100).toFixed(1);
     const bar = Math.max(1, cnt[li]);
-    const pitch = Math.min(5, 280 / Math.max(...cnt));
+    const pitch = Math.min(5, barRoom / Math.max(...cnt));
     let squares = '';
-    for (let k = 0; k < bar; k++) squares += `<rect x="${(lx + 150 + k * pitch).toFixed(1)}" y="${y - 10}" width="${(pitch * 0.75).toFixed(2)}" height="12" rx="1" fill="${t.langs[li % t.langs.length]}"/>`;
+    if (barRoom >= 60) for (let k = 0; k < bar; k++) squares += `<rect x="${(barX + k * pitch).toFixed(1)}" y="${y - 10}" width="${(pitch * 0.75).toFixed(2)}" height="12" rx="1" fill="${t.langs[li % t.langs.length]}"/>`;
     body +=
       `<g class="${a.show('slide', 4 + starts[li] * 0.42, 87)}">` +
       `<rect x="${lx}" y="${y - 10}" width="12" height="12" rx="2" fill="${t.langs[li % t.langs.length]}"/>` +
       `<text x="${lx + 22}" y="${y}" font-size="13" fill="${t.text}">${esc(lang.name)}</text>${squares}` +
-      `<text x="${W - 24}" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${pct}%</text></g>`;
+      `<text x="${w - 24}" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${pct}%</text></g>`;
   });
-  return svg({ h: gy + 10 * g + 20, t, anim: a, title: 'languages', cmd: 'one square = 1% · every repo weighs the same', body, label: 'Languages: ' + list.map((l, i) => `${l.name} ${cnt[i]}%`).join(', ') });
+  return svg({ w, h, t, anim: a, title: 'languages', cmd: '1 square = 1% · repos weigh the same', body, label: 'Languages: ' + list.map((l, i) => `${l.name} ${cnt[i]}%`).join(', ') });
 }
 
 function streak(t) {
@@ -376,9 +384,8 @@ function streak(t) {
   return svg({ h: y0 + 7 * step + 50, t, anim: a, title: 'streak', cmd: 'git log --since="1 year ago"', body, label: `${stats.calendar.total} contributions in the last year, longest streak ${longest.length} days` });
 }
 
-function project(t, p) {
+function project(t, p, w = 408) {
   const a = new Anim(12);
-  const w = 410;
   const info = stats.repoInfo[p.repo.toLowerCase()] || {};
   const rand = rng(hash(p.repo));
   let body = '';
@@ -402,23 +409,24 @@ function project(t, p) {
   return svg({ w, h: 160, t, anim: a, body, label: `${p.name}: ${p.blurb}` });
 }
 
-function linkButton(t, l) {
+function linkTile(t, l, w = 108, h = 140) {
   const a = new Anim(10);
-  const w = 200;
-  const h = 48;
   const px = PIXEL_ICONS[l.icon] || PIXEL_ICONS.globe;
+  const cell = 4;
+  const ix = Math.round((w - 9 * cell) / 2);
+  const iy = 34;
   let body = '';
   px.forEach((row, r) =>
     [...row].forEach((ch, c) => {
-      if (ch === '#') body += `<rect class="c ${a.show('pop', 2 + (r + c) * 0.8, 90, { dur: 2 })}" x="${16 + c * 3}" y="${10.5 + r * 3}" width="2.6" height="2.6" fill="${t.accent}"/>`;
+      if (ch === '#') body += `<rect class="c ${a.show('pop', 2 + (r + c) * 0.8, 90, { dur: 2 })}" x="${ix + c * cell}" y="${iy + r * cell}" width="${cell - 0.5}" height="${cell - 0.5}" rx=".6" fill="${t.accent}"/>`;
     }),
   );
-  body += `<g class="${a.show('slide', 18, 90.5)}"><text x="58" y="29" font-size="14" font-weight="700" fill="${t.text}">${esc(l.label)}</text>`;
-  body += `<text x="${w - 18}" y="29" font-size="14" fill="${t.muted}" text-anchor="end">↗</text></g>`;
+  body += `<g class="${a.show('slide', 18, 90.5)}"><text x="${w / 2}" y="${h - 30}" font-size="13" font-weight="700" fill="${t.text}" text-anchor="middle">${esc(l.label)}</text>`;
+  body += `<text x="${w - 12}" y="22" font-size="12" fill="${t.muted}" text-anchor="end">↗</text></g>`;
   return svg({ w, h, t, anim: a, body, label: l.label });
 }
 
-function footer(t) {
+function footer(t, w = W) {
   const a = new Anim(12);
   let body = '';
   const cmd = `git push origin main`;
@@ -430,61 +438,58 @@ function footer(t) {
   const label = 'Writing objects: ';
   const bx = 24 + label.length * 7.5 + 4;
   body += `<g class="${a.show('fade', 28, 92, { dur: 1, outDur: 1 })}"><text x="24" y="90" font-size="12.5" fill="${t.muted}">${label}</text>`;
-  const n = 32;
+  const n = Math.min(32, Math.floor((w - bx - 64) / 11));
   for (let k = 0; k < n; k++) body += `<rect x="${bx + k * 11}" y="${80}" width="9" height="9" rx="1.5" fill="${t.levels[0]}"/>`;
   body += '</g>';
   for (let k = 0; k < n; k++)
     body += `<rect class="c ${a.show('pop', 30 + k * 0.75, 92, { dur: 0.8, outDur: 1 })}" x="${bx + k * 11}" y="${80}" width="9" height="9" rx="1.5" fill="${t.levels[k % 5 === 4 ? 3 : 4]}"/>`;
   body += `<g class="${a.show('fade', 55, 92, { dur: 1, outDur: 1 })}"><text x="${bx + n * 11 + 8}" y="90" font-size="12.5" fill="${t.text}">100%</text></g>`;
   body += `<g class="${a.show('slide', 58, 92, { dur: 2, outDur: 1 })}"><text x="24" y="118" font-size="13.5" font-weight="700" fill="${t.accent}">Everything up-to-date</text>`;
-  body += `<text x="${W - 24}" y="118" font-size="11" fill="${t.muted}" text-anchor="end">updated ${stats.generatedAt.slice(0, 10)}</text></g>`;
-  return svg({ h: 140, t, anim: a, body, label: 'git push origin main. Everything up-to-date.' });
+  body += `<text x="${w - 24}" y="118" font-size="11" fill="${t.muted}" text-anchor="end">updated ${stats.generatedAt.slice(0, 10)}</text></g>`;
+  return svg({ w, h: 140, t, anim: a, body, label: 'git push origin main. Everything up-to-date.' });
 }
 
 // ---------- write ----------
 const assets = new URL('assets/', root);
 rmSync(assets, { recursive: true, force: true });
 mkdirSync(assets, { recursive: true });
-const cards = {
-  header,
-  about,
-  stack,
-  stats: statsCard,
-  languages,
-  streak,
-  footer,
-  ...Object.fromEntries(config.projects.map((p) => [`project-${p.repo.toLowerCase()}`, (t) => project(t, p)])),
-  ...Object.fromEntries(config.links.map((l) => [`link-${l.icon}`, (t) => linkButton(t, l)])),
-};
-for (const [name, draw] of Object.entries(cards))
-  for (const t of Object.values(THEMES)) writeFileSync(new URL(`${name}-${t.name}.svg`, assets), draw(t));
-
-const pic = (name, alt, width = '100%') =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${name}-dark.svg"><img alt="${esc(alt)}" src="./assets/${name}-light.svg" width="${width}"></picture>`;
-
-const projectPics = config.projects.map(
-  (p) => `<a href="https://github.com/${config.login}/${p.repo}">${pic(`project-${p.repo.toLowerCase()}`, `${p.name}: ${p.blurb}`, '48.5%')}</a>`,
+// The bento: rows of [card, outer width]. Widths in a row add up to OUTER, heights in a row match.
+const inner = (outer) => outer - 2 * M;
+const card = (name, outer, draw, alt, href) => ({ name, outer, draw: (t) => draw(t, inner(outer)), alt, href });
+const repoUrl = (p) => `https://github.com/${config.login}/${p.repo}`;
+const projectCards = config.projects.map((p) =>
+  card(`project-${p.repo.toLowerCase()}`, OUTER / 2, (t, w) => project(t, p, w), `${p.name}: ${p.blurb}`, repoUrl(p)),
 );
-const pairs = (list) => list.reduce((out, x, i) => (i % 2 ? out[out.length - 1].push(x) : out.push([x]), out), []);
+const tileW = 120;
+const rows = [
+  [card('header', OUTER, (t) => header(t), `${config.fullName}, ${config.role}. ${config.tagline}`)],
+  [card('about', OUTER, (t) => about(t), 'About me')],
+  [
+    card('stats', 380, (t, w) => statsCard(t, w, 294), 'GitHub stats'),
+    card('languages', OUTER - 380, (t, w) => languages(t, w, 294), 'Languages I write'),
+  ],
+  [card('stack', OUTER, (t) => stack(t), 'My stack: ' + config.stack.map((s) => s.name).join(', '))],
+  [card('streak', OUTER, (t) => streak(t), 'Contributions over the last year')],
+  ...projectCards.reduce((out, c, i) => (i % 2 ? out[out.length - 1].push(c) : out.push([c]), out), []),
+  [
+    card('footer', OUTER - tileW * config.links.length, (t, w) => footer(t, w), 'git push origin main. Everything up-to-date.'),
+    ...config.links.map((l) => card(`link-${l.icon}`, tileW, (t, w) => linkTile(t, l, w, 140), l.label, l.url)),
+  ],
+];
+for (const row of rows)
+  for (const c of row) for (const t of Object.values(THEMES)) writeFileSync(new URL(`${c.name}-${t.name}.svg`, assets), c.draw(t));
+
+// Widths are rounded down so a row never adds up to more than 100% and wraps.
+const pct = (outer) => `${Math.floor((outer / OUTER) * 100000) / 1000}%`;
+const pic = (c) =>
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${c.name}-dark.svg"><img alt="${esc(c.alt)}" src="./assets/${c.name}-light.svg" width="${pct(c.outer)}"></picture>`;
+const cell = (c) => (c.href ? `<a href="${esc(c.href)}">${pic(c)}</a>` : pic(c));
+// One paragraph, no whitespace between cards of a row (it would show up as a gap), <br> between rows.
 const readme = `<!-- Generated by scripts/build.mjs. Edit config.json, then run: npm run build -->
 
-${pic('header', `${config.fullName}, ${config.role}. ${config.tagline}`)}
-
-${pic('about', 'About me')}
-
-${pic('stack', 'My stack: ' + config.stack.map((s) => s.name).join(', '))}
-
-${pic('stats', 'GitHub stats')}
-
-${pic('languages', 'Languages I write')}
-
-${pic('streak', 'Contributions over the last year')}
-
-${pairs(projectPics).map((pair) => `<p>${pair.join('&nbsp;')}</p>`).join('\n')}
-
-<p align="center">${config.links.map((l) => `<a href="${esc(l.url)}">${pic(`link-${l.icon}`, l.label, '23.5%')}</a>`).join('&nbsp;')}</p>
-
-${pic('footer', 'git push origin main. Everything up-to-date.')}
+<p>
+${rows.map((row) => row.map(cell).join('')).join('<br>\n')}
+</p>
 `;
 writeFileSync(new URL('README.md', root), readme);
 const sizes = readdirSync(assets).map((f) => readFileSync(new URL(f, assets)).length);
