@@ -83,6 +83,9 @@
       "icon": "siTrivy"
     }
   ],
+  "hiddenLanguages": [
+    "Swift"
+  ],
   "projects": [
     {
       "repo": "vigie",

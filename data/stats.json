@@ -1,95 +1,90 @@
 {
-  "generatedAt": "2026-12-16T19:20:03.606Z",
+  "generatedAt": "2026-12-16T19:50:58.645Z",
   "commits": 4216,
-  "pullRequests": 63,
+  "pullRequests": 77,
   "issues": 2,
   "stars": 17,
   "repos": 11,
   "languages": [
     {
-      "name": "TypeScript",
-      "color": "#3178c6",
-      "share": 0.7261836467350548
-    },
-    {
       "name": "Go",
       "color": "#00ADD8",
-      "share": 0.14828634964453333
+      "share": 0.3495817798317375
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "share": 0.048314304642038494
+      "share": 0.24418649906720766
     },
     {
-      "name": "C",
-      "color": "#555555",
-      "share": 0.03369531124651524
-    },
-    {
-      "name": "Swift",
-      "color": "#F05138",
-      "share": 0.02421577127078837
-    },
-    {
-      "name": "Shell",
-      "color": "#89e051",
-      "share": 0.006377432875430968
-    },
-    {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "share": 0.005080448395714845
-    },
-    {
-      "name": "PLpgSQL",
-      "color": "#336790",
-      "share": 0.0017491096724194849
-    },
-    {
-      "name": "CSS",
-      "color": "#663399",
-      "share": 0.0016127610944164357
+      "name": "TypeScript",
+      "color": "#3178c6",
+      "share": 0.19666232629084404
     },
     {
       "name": "HCL",
       "color": "#844FBA",
-      "share": 0.001331119883505937
+      "share": 0.0941348704870459
     },
     {
-      "name": "Dockerfile",
-      "color": "#384d54",
-      "share": 0.0006042384717969015
+      "name": "C",
+      "color": "#555555",
+      "share": 0.0769859571696062
+    },
+    {
+      "name": "Shell",
+      "color": "#89e051",
+      "share": 0.025974712318421123
     },
     {
       "name": "Jinja",
       "color": "#a52a22",
-      "share": 0.0005071086093638657
-    },
-    {
-      "name": "Meson",
-      "color": "#007800",
-      "share": 0.0004637074220759673
-    },
-    {
-      "name": "HTML",
-      "color": "#e34c26",
-      "share": 0.0004499374382663153
+      "share": 0.002314320551989058
     },
     {
       "name": "Makefile",
       "color": "#427819",
-      "share": 0.0004358135530036115
+      "share": 0.0022244031366820136
     },
     {
-      "name": "Go Template",
-      "color": "#00ADD8",
-      "share": 0.0004071797081657838
+      "name": "CSS",
+      "color": "#663399",
+      "share": 0.001994370152093847
+    },
+    {
+      "name": "Dockerfile",
+      "color": "#384d54",
+      "share": 0.0013354344031461904
     },
     {
       "name": "Perl",
       "color": "#0298c3",
-      "share": 0.00028575933690964695
+      "share": 0.001271605081438131
+    },
+    {
+      "name": "Meson",
+      "color": "#007800",
+      "share": 0.0010594637180821678
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "share": 0.0009660774988595047
+    },
+    {
+      "name": "Go Template",
+      "color": "#00ADD8",
+      "share": 0.0008894108034493288
+    },
+    {
+      "name": "PLpgSQL",
+      "color": "#336790",
+      "share": 0.00027336633118654356
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "share": 0.00014540315821096533
     }
   ],
   "calendar": {

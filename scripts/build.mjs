@@ -326,7 +326,7 @@ function languages(t) {
       `<text x="${lx + 22}" y="${y}" font-size="13" fill="${t.text}">${esc(lang.name)}</text>${squares}` +
       `<text x="${W - 24}" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${pct}%</text></g>`;
   });
-  return svg({ h: gy + 10 * g + 20, t, anim: a, title: 'languages', cmd: 'one square = 1% of my public code', body, label: 'Languages: ' + list.map((l, i) => `${l.name} ${cnt[i]}%`).join(', ') });
+  return svg({ h: gy + 10 * g + 20, t, anim: a, title: 'languages', cmd: 'one square = 1% · every repo weighs the same', body, label: 'Languages: ' + list.map((l, i) => `${l.name} ${cnt[i]}%`).join(', ') });
 }
 
 function streak(t) {

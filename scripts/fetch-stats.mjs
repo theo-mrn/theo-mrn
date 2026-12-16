@@ -59,19 +59,27 @@ for (let y = firstYear; y <= thisYear; y++) {
 const years = (await gql(`query($login: String!) { user(login: $login) { ${yearFields.join('\n')} } }`, { login: config.login })).user;
 const commits = Object.values(years).reduce((n, y) => n + y.totalCommitContributions + y.restrictedContributionsCount, 0);
 
-// Languages by bytes across public, non-fork repos.
-const bytes = {};
+// Languages: every public, non-fork repo weighs the same (one huge repo can't drown the rest).
+// The profile repo itself is left out. Languages in config.hiddenLanguages are removed at the
+// end and the rest is scaled back to 100%, so a hidden language's repo doesn't inflate others.
+const hidden = new Set((config.hiddenLanguages || []).map((l) => l.toLowerCase()));
+const counted = user.repositories.nodes.filter(
+  (r) => r.name.toLowerCase() !== config.login.toLowerCase() && r.languages.edges.length > 0,
+);
+const weight = {};
 const colors = {};
-for (const repo of user.repositories.nodes) {
+for (const repo of counted) {
+  const total = repo.languages.edges.reduce((n, e) => n + e.size, 0);
   for (const { size, node } of repo.languages.edges) {
-    bytes[node.name] = (bytes[node.name] || 0) + size;
+    weight[node.name] = (weight[node.name] || 0) + size / total / counted.length;
     colors[node.name] = node.color;
   }
 }
-const totalBytes = Object.values(bytes).reduce((a, b) => a + b, 0) || 1;
-const languages = Object.entries(bytes)
+const kept = Object.entries(weight).filter(([name]) => !hidden.has(name.toLowerCase()));
+const keptTotal = kept.reduce((n, [, w]) => n + w, 0) || 1;
+const languages = kept
   .sort((a, b) => b[1] - a[1])
-  .map(([name, size]) => ({ name, color: colors[name], share: size / totalBytes }));
+  .map(([name, w]) => ({ name, color: colors[name], share: w / keptTotal }));
 
 // Contribution calendar and streaks over the last year.
 const days = user.contributionsCollection.contributionCalendar.weeks.flatMap((w) =>
