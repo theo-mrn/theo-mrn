@@ -34,20 +34,16 @@
   ],
   "stack": [
     {
-      "name": "Go",
-      "icon": "siGo"
-    },
-    {
-      "name": "TypeScript",
-      "icon": "siTypescript"
+      "name": "Docker",
+      "icon": "siDocker"
     },
     {
       "name": "Kubernetes",
       "icon": "siKubernetes"
     },
     {
-      "name": "Helm",
-      "icon": "siHelm"
+      "name": "AWS",
+      "icon": "aws"
     },
     {
       "name": "Argo CD",
@@ -58,28 +54,32 @@
       "icon": "siTerraform"
     },
     {
-      "name": "Docker",
-      "icon": "siDocker"
+      "name": "Ansible",
+      "icon": "siAnsible"
     },
     {
-      "name": "PostgreSQL",
-      "icon": "siPostgresql"
+      "name": "Helm",
+      "icon": "siHelm"
     },
     {
-      "name": "Next.js",
-      "icon": "siNextdotjs"
+      "name": "GitLab CI",
+      "icon": "siGitlab"
     },
     {
-      "name": "Python",
-      "icon": "siPython"
-    },
-    {
-      "name": "C",
-      "icon": "siC"
+      "name": "GitHub Actions",
+      "icon": "siGithubactions"
     },
     {
       "name": "Trivy",
       "icon": "siTrivy"
+    },
+    {
+      "name": "Prometheus",
+      "icon": "siPrometheus"
+    },
+    {
+      "name": "Grafana",
+      "icon": "siGrafana"
     }
   ],
   "hiddenLanguages": [

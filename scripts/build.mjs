@@ -131,6 +131,18 @@ ${body}
 `;
 }
 
+// Logos missing from simple-icons, drawn on the same 24x24 grid.
+const CUSTOM_ICONS = {
+  aws: {
+    hex: 'FF9900',
+    path:
+      'M7.7 6.8h1.6l1.1 4.2 1.2-4.2h1.4l1.2 4.2 1.1-4.2h1.6l-1.9 6.4H13.6L12.3 9l-1.3 4.2H9.6z' +
+      'M5 6.6c1.2 0 2.1.7 2.1 2v4.6h-1.4v-.6c-.4.5-1 .8-1.7.8-1.1 0-1.9-.7-1.9-1.7 0-1.2.9-1.8 2.4-1.8h1.2v-.4c0-.6-.4-.9-1-.9-.5 0-1 .2-1.5.5l-.5-1c.7-.4 1.4-.5 2.3-.5zm-.6 5.6c.6 0 1.3-.4 1.3-1v-.5h-1c-.7 0-1.1.2-1.1.7 0 .5.3.8.8.8z' +
+      'M20.3 6.6c.8 0 1.4.2 2 .5l-.5 1.1c-.5-.3-1-.4-1.5-.4-.5 0-.8.2-.8.5 0 .9 3.2.5 3.2 2.8 0 1.2-1 2.3-2.6 2.3-.9 0-1.7-.3-2.3-.7l.6-1.1c.5.4 1.1.6 1.7.6.6 0 .9-.3.9-.6 0-1-3.2-.5-3.2-2.8 0-1.3 1-2.2 2.5-2.2z' +
+      'M2.6 16.4c5.6 3.4 13.2 3.6 18.6.4l.6.9c-5.9 3.6-14 3.3-19.9-.4zM19.6 15.3l3.2-.4-.5 3.1-.9-.6.2-1.3-1.4.2z',
+  },
+};
+
 // 9x9 pixel icons for the link buttons.
 const PIXEL_ICONS = {
   github: ['.#.....#.', '.##...##.', '.#######.', '#########', '##..#..##', '##..#..##', '#########', '.#######.', '..##.##..'],
@@ -198,7 +210,7 @@ function stack(t) {
   items.forEach((item, i) => {
     const x = 24 + (i % perRow) * (bw + gap);
     const y = y0 + Math.floor(i / perRow) * (bh + gap);
-    const icon = icons[item.icon];
+    const icon = icons[item.icon] || CUSTOM_ICONS[item.icon];
     let fill = icon ? `#${icon.hex}` : t.accent;
     const L = luminance(fill);
     if ((t.name === 'dark' && L < 0.07) || (t.name === 'light' && L > 0.75)) fill = t.text;
