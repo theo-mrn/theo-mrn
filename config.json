@@ -102,9 +102,9 @@
       "blurb": "A guard proxy for PostgreSQL in C: parses every query, applies rules, logs verdicts."
     },
     {
-      "repo": "PNotch",
-      "name": "PNotch",
-      "blurb": "Your MacBook's notch, put to work: music, clipboard, stats, Claude Code sessions."
+      "repo": "devops-agent",
+      "name": "DevOps Agent",
+      "blurb": "Watches a Kubernetes cluster and explains real incidents from your runbooks. Strictly read-only."
     }
   ],
   "links": [
