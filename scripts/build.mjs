@@ -131,20 +131,6 @@ ${body}
 `;
 }
 
-// 5x7 pixel font for the name grid.
-const GLYPHS = {
-  A: '01110100011000111111100011000110001', B: '11110100011000111110100011000111110', C: '01110100011000010000100001000101110',
-  D: '11110100011000110001100011000111110', E: '11111100001000011110100001000011111', F: '11111100001000011110100001000010000',
-  G: '01110100011000010111100011000101111', H: '10001100011000111111100011000110001', I: '01110001000010000100001000010001110',
-  J: '00111000100001000010000101001001100', K: '10001100101010011000101001001010001', L: '10000100001000010000100001000011111',
-  M: '10001110111010110101100011000110001', N: '10001100011100110101100111000110001', O: '01110100011000110001100011000101110',
-  P: '11110100011000111110100001000010000', Q: '01110100011000110001101011001001101', R: '11110100011000111110101001001010001',
-  S: '01111100001000001110000010000111110', T: '11111001000010000100001000010000100', U: '10001100011000110001100011000101110',
-  V: '10001100011000110001100010101000100', W: '10001100011000110101101011010101010', X: '10001100010101000100010101000110001',
-  Y: '10001100010101000100001000010000100', Z: '11111000010001000100010001000011111', ' ': '00000000000000000000000000000000000',
-  '-': '00000000000000011111000000000000000',
-};
-
 // 9x9 pixel icons for the link buttons.
 const PIXEL_ICONS = {
   github: ['.#.....#.', '.##...##.', '.#######.', '#########', '##..#..##', '##..#..##', '#########', '.#######.', '..##.##..'],
@@ -156,47 +142,14 @@ const PIXEL_ICONS = {
 // ---------- cards ----------
 function header(t) {
   const a = new Anim(14);
+  const x = 24;
   let body = '';
-
-  // Name: starts as a random contribution graph, then the right squares light up.
-  const letters = config.gridName.toUpperCase().split('');
-  const pad = 2;
-  const cols = letters.length * 6 - 1 + pad * 2;
-  const area = W - 48;
-  const cell = Math.min(24, Math.floor(area / cols));
-  const nx = 24 + Math.round((area - cols * cell) / 2);
-  const ny = 28;
-  const on = (c, r) => {
-    const lc = c - pad;
-    if (lc < 0 || lc % 6 === 5) return false;
-    const g = GLYPHS[letters[Math.floor(lc / 6)]];
-    return !!g && g[r * 5 + (lc % 6)] === '1';
-  };
-  const rand = rng(hash(config.gridName));
-  const pick = () => {
-    const v = rand();
-    return v < 0.32 ? 0 : v < 0.57 ? 1 : v < 0.78 ? 2 : v < 0.92 ? 3 : 4;
-  };
-  for (let c = 0; c < cols; c++) {
-    const show = a.show('pop', 2 + c * 0.5, 86 + c * 0.25, { dur: 2 });
-    const light = a.show('fade', 24 + c * 0.9, 86 + c * 0.25, { dur: 2 });
-    for (let r = 0; r < 7; r++) {
-      const x = nx + c * cell;
-      const y = ny + r * cell;
-      const s = cell - 3;
-      body += `<rect class="c ${show}" x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="${t.levels[pick()]}"/>`;
-      body += `<rect class="${light}" x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="${on(c, r) ? t.accent : t.levels[0]}"/>`;
-    }
-  }
-
-  const ty = ny + 7 * cell + 38;
-  body += `<g class="${a.show('slide', 52, 90)}"><text x="${nx}" y="${ty}" font-size="20" font-weight="700" fill="${t.text}">${esc(config.role)}</text></g>`;
-  body += `<g class="${a.show('slide', 55, 90.5)}"><text x="${nx}" y="${ty + 28}" font-size="13.5" fill="${t.text}">${esc(config.tagline)}</text></g>`;
+  body += `<g class="${a.show('slide', 3, 90)}"><text x="${x}" y="46" font-size="22" font-weight="700" fill="${t.text}">${esc(config.role)}</text></g>`;
+  body += `<g class="${a.show('slide', 7, 90.5)}"><text x="${x}" y="76" font-size="14" fill="${t.text}">${esc(config.tagline)}</text></g>`;
   body +=
-    `<g class="${a.show('slide', 58, 91)}"><rect x="${nx}" y="${ty + 45}" width="9" height="9" rx="2" fill="${t.accent}"/>` +
-    `<text x="${nx + 17}" y="${ty + 54}" font-size="12.5" fill="${t.muted}">${esc(config.location)}  ·  ${esc(config.website)}  ·  @${esc(config.login)}</text></g>`;
-
-  return svg({ h: ty + 80, t, anim: a, body, label: `${config.fullName}, ${config.role}` });
+    `<g class="${a.show('slide', 11, 91)}"><rect x="${x}" y="93" width="9" height="9" rx="2" fill="${t.accent}"/>` +
+    `<text x="${x + 17}" y="102" font-size="12.5" fill="${t.muted}">${esc(config.location)}  ·  ${esc(config.website)}  ·  @${esc(config.login)}</text></g>`;
+  return svg({ h: 126, t, anim: a, body, label: `${config.role}. ${config.tagline}` });
 }
 
 function about(t) {
@@ -439,7 +392,7 @@ const projectCards = config.projects.map((p) =>
   card(`project-${p.repo.toLowerCase()}`, OUTER / 2, (t, w) => project(t, p, w), `${p.name}: ${p.blurb}`, repoUrl(p)),
 );
 const rows = [
-  [card('header', OUTER, (t) => header(t), `${config.fullName}, ${config.role}. ${config.tagline}`)],
+  [card('header', OUTER, (t) => header(t), `${config.role}. ${config.tagline}`)],
   [card('about', OUTER, (t) => about(t), 'About me')],
   [
     card('stats', 380, (t, w) => statsCard(t, w, 294), 'GitHub stats'),
