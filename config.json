@@ -85,28 +85,6 @@
   "hiddenLanguages": [
     "Swift"
   ],
-  "projects": [
-    {
-      "repo": "vigie",
-      "name": "Vigie",
-      "blurb": "Security-first Kubernetes terminal client: RBAC analysis, image CVEs, prod guardrails."
-    },
-    {
-      "repo": "kybers",
-      "name": "Kybers",
-      "blurb": "Self-hosted PaaS: the Vercel experience, on your own Kubernetes cluster."
-    },
-    {
-      "repo": "sluice",
-      "name": "sluice",
-      "blurb": "A guard proxy for PostgreSQL in C: parses every query, applies rules, logs verdicts."
-    },
-    {
-      "repo": "devops-agent",
-      "name": "DevOps Agent",
-      "blurb": "Watches a Kubernetes cluster and explains real incidents from your runbooks. Strictly read-only."
-    }
-  ],
   "links": [
     {
       "label": "LinkedIn",

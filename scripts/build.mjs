@@ -50,26 +50,10 @@ const hash = (s) => {
   for (const ch of String(s)) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
   return h >>> 0;
 };
-const rng = (seed) => () => {
-  seed = (seed + 0x6d2b79f5) | 0;
-  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
 const luminance = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-const wrap = (text, max) => {
-  const lines = [''];
-  for (const word of text.split(' ')) {
-    const cur = lines[lines.length - 1];
-    if ((cur + ' ' + word).trim().length > max) lines.push(word);
-    else lines[lines.length - 1] = (cur + ' ' + word).trim();
-  }
-  return lines;
-};
-
 // Every animated element gets a class whose keyframes are written in absolute percentages of
 // one shared cycle, so a whole card builds, holds, clears and builds again in sync.
 const STATES = {
@@ -302,31 +286,6 @@ function languages(t, w = W, h = 294) {
   return svg({ w, h, t, anim: a, title: 'languages', cmd: '1 square = 1% · repos weigh the same', body, label: 'Languages: ' + list.map((l, i) => `${l.name} ${cnt[i]}%`).join(', ') });
 }
 
-function project(t, p, w = 408) {
-  const a = new Anim(12);
-  const info = stats.repoInfo[p.repo.toLowerCase()] || {};
-  const rand = rng(hash(p.repo));
-  let body = '';
-  // 5x5 mirrored identicon, like GitHub's default avatars.
-  for (let r = 0; r < 5; r++)
-    for (let c = 0; c < 3; c++) {
-      const lvl = rand() < 0.55 ? 1 + Math.floor(rand() * 4) : 0;
-      for (const cc of c === 2 ? [2] : [c, 4 - c]) {
-        body += `<rect class="c ${a.show('pop', 3 + (r * 5 + cc) * 0.5, 88, { dur: 2 })}" x="${22 + cc * 11}" y="${22 + r * 11}" width="9" height="9" rx="2" fill="${t.levels[lvl]}"/>`;
-      }
-    }
-  body += `<g class="${a.show('slide', 16, 88.5)}"><text x="90" y="42" font-size="17" font-weight="700" fill="${t.text}">${esc(p.name)}</text>`;
-  body += `<text x="90" y="62" font-size="11.5" fill="${t.muted}">${esc(config.login)}/${esc(p.repo)}</text></g>`;
-  wrap(p.blurb, 50).slice(0, 2).forEach((line, i) => {
-    body += `<g class="${a.show('slide', 22 + i * 3, 89 + i * 0.5)}"><text x="22" y="${100 + i * 19}" font-size="12" fill="${t.text}">${esc(line)}</text></g>`;
-  });
-  const lang = info.language
-    ? `<rect x="22" y="${133}" width="9" height="9" rx="2" fill="${info.color || t.accent}"/><text x="38" y="142" font-size="11.5" fill="${t.muted}">${esc(info.language)}</text>`
-    : '';
-  body += `<g class="${a.show('fade', 30, 90)}">${lang}<text x="${w - 22}" y="142" font-size="11.5" fill="${t.muted}" text-anchor="end" xml:space="preserve">★ ${info.stars ?? 0}  ·  view repo →</text></g>`;
-  return svg({ w, h: 160, t, anim: a, body, label: `${p.name}: ${p.blurb}` });
-}
-
 function linkTile(t, l, w = 408, h = 88) {
   const a = new Anim(10);
   const px = PIXEL_ICONS[l.icon] || PIXEL_ICONS.globe;
@@ -352,10 +311,6 @@ mkdirSync(assets, { recursive: true });
 // The bento: rows of [card, outer width]. Widths in a row add up to OUTER, heights in a row match.
 const inner = (outer) => outer - 2 * M;
 const card = (name, outer, draw, alt, href) => ({ name, outer, draw: (t) => draw(t, inner(outer)), alt, href });
-const repoUrl = (p) => `https://github.com/${config.login}/${p.repo}`;
-const projectCards = config.projects.map((p) =>
-  card(`project-${p.repo.toLowerCase()}`, OUTER / 2, (t, w) => project(t, p, w), `${p.name}: ${p.blurb}`, repoUrl(p)),
-);
 const rows = [
   [card('header', OUTER, (t) => header(t), `${config.role}. ${config.tagline}`)],
   [card('about', OUTER, (t) => about(t), 'About me')],
@@ -364,7 +319,6 @@ const rows = [
     card('languages', OUTER - 380, (t, w) => languages(t, w, 294), 'Languages I write'),
   ],
   [card('stack', OUTER, (t) => stack(t), 'My stack: ' + config.stack.map((s) => s.name).join(', '))],
-  ...projectCards.reduce((out, c, i) => (i % 2 ? out[out.length - 1].push(c) : out.push([c]), out), []),
   [...config.links.map((l) => card(`link-${l.icon}`, OUTER / config.links.length, (t, w) => linkTile(t, l, w, 88), l.label, l.url))],
 ];
 for (const row of rows)
