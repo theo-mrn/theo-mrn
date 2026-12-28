@@ -1,94 +1,104 @@
 {
-  "generatedAt": "2026-12-27T11:09:59.991Z",
-  "commits": 4255,
-  "pullRequests": 69,
+  "generatedAt": "2026-12-28T13:06:46.248Z",
+  "commits": 4353,
+  "pullRequests": 70,
   "issues": 2,
   "stars": 17,
-  "repos": 11,
+  "repos": 12,
   "languages": [
     {
       "name": "Go",
       "color": "#00ADD8",
-      "share": 0.34961426879090257
+      "share": 0.3148006387644299
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "share": 0.24418649906720757
+      "share": 0.22073644849399915
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "share": 0.196662326290844
+      "share": 0.1853223894690054
     },
     {
-      "name": "HCL",
-      "color": "#844FBA",
-      "share": 0.09413794600507755
+      "name": "MDX",
+      "color": "#fcb32c",
+      "share": 0.08223433447613533
     },
     {
       "name": "C",
       "color": "#555555",
-      "share": 0.07698595716960617
+      "share": 0.06930827636189525
     },
     {
-      "name": "Shell",
-      "color": "#89e051",
-      "share": 0.025955769600072117
-    },
-    {
-      "name": "Jinja",
-      "color": "#a52a22",
-      "share": 0.0023143205519890577
-    },
-    {
-      "name": "Makefile",
-      "color": "#427819",
-      "share": 0.0022192929963903633
-    },
-    {
-      "name": "CSS",
-      "color": "#663399",
-      "share": 0.0019943701520938463
-    },
-    {
-      "name": "Dockerfile",
-      "color": "#384d54",
-      "share": 0.001334273425895056
-    },
-    {
-      "name": "Perl",
-      "color": "#0298c3",
-      "share": 0.0012716050814381308
-    },
-    {
-      "name": "Meson",
-      "color": "#007800",
-      "share": 0.0010594637180821676
+      "name": "HCL",
+      "color": "#844FBA",
+      "share": 0.058851962731580165
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "share": 0.0009660774988595045
+      "share": 0.02662648367848684
     },
     {
-      "name": "Go Template",
-      "color": "#00ADD8",
-      "share": 0.0008790601621443033
-    },
-    {
-      "name": "PLpgSQL",
-      "color": "#336790",
-      "share": 0.0002733663311865435
+      "name": "Shell",
+      "color": "#89e051",
+      "share": 0.023893496596698104
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "share": 0.00014540315821096527
+      "share": 0.007661871674247585
+    },
+    {
+      "name": "Jinja",
+      "color": "#a52a22",
+      "share": 0.002083517232290743
+    },
+    {
+      "name": "CSS",
+      "color": "#663399",
+      "share": 0.0020672511958539047
+    },
+    {
+      "name": "Makefile",
+      "color": "#427819",
+      "share": 0.0019896591814295463
+    },
+    {
+      "name": "Dockerfile",
+      "color": "#384d54",
+      "share": 0.0012934589543583622
+    },
+    {
+      "name": "Perl",
+      "color": "#0298c3",
+      "share": 0.001144790032464503
+    },
+    {
+      "name": "Meson",
+      "color": "#007800",
+      "share": 0.0009538051726299734
+    },
+    {
+      "name": "Go Template",
+      "color": "#00ADD8",
+      "share": 0.0007830414833517478
+    },
+    {
+      "name": "PLpgSQL",
+      "color": "#336790",
+      "share": 0.00024610396397584024
+    },
+    {
+      "name": "Vim Script",
+      "color": "#199f4b",
+      "share": 0.000002470537167671667
     }
   ],
   "calendar": {
-    "total": 3929,
+    "total": 4004,
     "days": [
       {
         "date": "2025-12-28",
@@ -1732,198 +1742,203 @@
       },
       {
         "date": "2026-11-21",
-        "count": 1,
+        "count": 3,
         "level": 1
       },
       {
         "date": "2026-11-22",
-        "count": 1,
+        "count": 5,
         "level": 1
       },
       {
         "date": "2026-11-23",
-        "count": 1,
+        "count": 3,
         "level": 1
       },
       {
         "date": "2026-11-24",
-        "count": 1,
+        "count": 5,
         "level": 1
       },
       {
         "date": "2026-11-25",
-        "count": 2,
+        "count": 3,
         "level": 1
       },
       {
         "date": "2026-11-26",
-        "count": 1,
+        "count": 2,
         "level": 1
       },
       {
         "date": "2026-11-27",
-        "count": 2,
+        "count": 3,
         "level": 1
       },
       {
         "date": "2026-11-28",
-        "count": 1,
+        "count": 3,
         "level": 1
       },
       {
         "date": "2026-11-29",
-        "count": 23,
+        "count": 27,
         "level": 1
       },
       {
         "date": "2026-11-30",
-        "count": 7,
+        "count": 10,
         "level": 1
       },
       {
         "date": "2026-12-01",
-        "count": 4,
+        "count": 5,
         "level": 1
       },
       {
         "date": "2026-12-02",
-        "count": 1,
-        "level": 1
-      },
-      {
-        "date": "2026-12-03",
-        "count": 1,
-        "level": 1
-      },
-      {
-        "date": "2026-12-04",
-        "count": 1,
-        "level": 1
-      },
-      {
-        "date": "2026-12-05",
-        "count": 1,
-        "level": 1
-      },
-      {
-        "date": "2026-12-06",
         "count": 2,
         "level": 1
       },
       {
+        "date": "2026-12-03",
+        "count": 4,
+        "level": 1
+      },
+      {
+        "date": "2026-12-04",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-05",
+        "count": 4,
+        "level": 1
+      },
+      {
+        "date": "2026-12-06",
+        "count": 4,
+        "level": 1
+      },
+      {
         "date": "2026-12-07",
-        "count": 0,
-        "level": 0
+        "count": 3,
+        "level": 1
       },
       {
         "date": "2026-12-08",
-        "count": 25,
+        "count": 26,
         "level": 1
       },
       {
         "date": "2026-12-09",
-        "count": 0,
-        "level": 0
+        "count": 1,
+        "level": 1
       },
       {
         "date": "2026-12-10",
-        "count": 0,
-        "level": 0
+        "count": 1,
+        "level": 1
       },
       {
         "date": "2026-12-11",
-        "count": 0,
-        "level": 0
+        "count": 3,
+        "level": 1
       },
       {
         "date": "2026-12-12",
-        "count": 0,
-        "level": 0
+        "count": 2,
+        "level": 1
       },
       {
         "date": "2026-12-13",
-        "count": 0,
-        "level": 0
+        "count": 2,
+        "level": 1
       },
       {
         "date": "2026-12-14",
-        "count": 0,
-        "level": 0
+        "count": 1,
+        "level": 1
       },
       {
         "date": "2026-12-15",
-        "count": 0,
-        "level": 0
+        "count": 1,
+        "level": 1
       },
       {
         "date": "2026-12-16",
-        "count": 13,
+        "count": 14,
         "level": 1
       },
       {
         "date": "2026-12-17",
-        "count": 1,
+        "count": 3,
         "level": 1
       },
       {
         "date": "2026-12-18",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-12-19",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-12-20",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-12-21",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-12-22",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-12-23",
-        "count": 6,
+        "count": 1,
         "level": 1
       },
       {
-        "date": "2026-12-24",
-        "count": 0,
-        "level": 0
+        "date": "2026-12-19",
+        "count": 1,
+        "level": 1
       },
       {
-        "date": "2026-12-25",
+        "date": "2026-12-20",
+        "count": 2,
+        "level": 1
+      },
+      {
+        "date": "2026-12-21",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-22",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-23",
         "count": 7,
         "level": 1
       },
       {
-        "date": "2026-12-26",
+        "date": "2026-12-24",
         "count": 1,
         "level": 1
       },
       {
+        "date": "2026-12-25",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-12-26",
+        "count": 7,
+        "level": 1
+      },
+      {
         "date": "2026-12-27",
-        "count": 1,
+        "count": 26,
+        "level": 1
+      },
+      {
+        "date": "2026-12-28",
+        "count": 5,
         "level": 1
       }
     ]
   },
   "streak": {
     "longest": {
-      "length": 199,
+      "length": 221,
       "start": "2026-05-22",
-      "end": "2026-12-06"
+      "end": "2026-12-28"
     },
-    "current": 3
+    "current": 221
   },
   "repoInfo": {
     "vtt-dd": {
@@ -1980,6 +1995,11 @@
       "stars": 0,
       "language": "Go",
       "color": "#00ADD8"
+    },
+    "cursus": {
+      "stars": 0,
+      "language": "MDX",
+      "color": "#fcb32c"
     }
   }
 }
